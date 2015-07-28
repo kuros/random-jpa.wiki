@@ -1,6 +1,7 @@
 # Getting Started
 ## Setting up
 You will need the following:
+
 1. JDK 1.5+
 2. Random-JPA jar in your classpath see - [random-JPA latest jar](https://github.com/kuros/random-jpa/releases) 
 or [Maven](http://search.maven.org/#search|ga|1|random-jpa)
