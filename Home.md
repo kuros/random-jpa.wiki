@@ -22,4 +22,10 @@ Random-JPA takes care of the relationship between tables and creates a hierarchy
 When using this utility a developer, will just have to specify the list of all the entities which he wants to create.
 Its random-JPA's job to manage and create all the entities. It provides easy access to all the entities created and prints all the.
 
+A typical project will consist of hundreds of entities, thousands of queries and tens of models, and your test should focus on all the data conditions, rather focusing on the conditions, developer spends all his efforts and time in just creating a data set, in this process, miss out to test critical data condition. You can utilize random-JPA to create random data for both unit & integration tests.
+
 This approach makes sure that every time we are working with integration test we will have a complete, new set of data to work with, reducing the chances of data corruption.
+
+Nothing wastes more time than to manage dependency of entities and create random data and persist it to database.
+
+And so Random-JPA was born...
