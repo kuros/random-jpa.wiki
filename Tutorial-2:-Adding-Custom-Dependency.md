@@ -13,4 +13,4 @@ We will have create Dependencies for this using javax.persistence.metamodel.Attr
         .with(dependencies)
         .create();
 
-Represents Employee's personId is has a foreign key relation to Person's id.
+Represents, Employee's personId has a foreign key relation to Person's id.
