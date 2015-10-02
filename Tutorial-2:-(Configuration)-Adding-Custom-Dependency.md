@@ -7,7 +7,7 @@ Let us say that you want have a custom dependency between Person and Employee ta
 We will have create Dependencies for this using javax.persistence.metamodel.Attribute objects. **(Here Person_ & Employee_ are SingularAttributes)**
 
     final Dependencies dependencies = Dependencies.newInstance();
-    dependencies.withLink(Link.newLink(Person_.id, Employee_.personId));
+    dependencies.withLink(Link.newLink(Employee_.personId, Person_.id));
     
     JPAContext jpaContext = JPAContextFactory.newInstance(Database.ORACLE, entityManager)
         .with(dependencies)
