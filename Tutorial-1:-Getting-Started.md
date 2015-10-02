@@ -9,6 +9,7 @@ or [Maven](http://search.maven.org/#search|ga|1|random-jpa)
 ## Simple Test
 Suppose you have the following class Person that you would like to generate test data.
 
+### Entity
     @Entity
     @Table(name = "PERSON")
     public class Person {
@@ -38,6 +39,16 @@ Suppose you have the following class Person that you would like to generate test
         }
     }
 
+### Creating StaticMetaModel
+
+    @StaticMetamodel(Person.class)
+    public class Person_ {
+        public static volatile SingularAttribute<Person, Long> id;
+        public static volatile SingularAttribute<Person, String> name;
+    }
+
+
+
 To test it you'll need the following JUnit test
 
     @Test
@@ -63,8 +74,8 @@ To test it you'll need the following JUnit test
 It would print on the console
     
     └── *ROOT*
-        └── in.co.mocktests.persistence.entity.Sample|0 [id: 324]
-    person id: 324 (id of the persisted person object)
-    person name: jklaksd (some random value)
+        └── com.github.kuros.sample.entity.Person|0 [id: 324]
+    person id: 324 **(id of the persisted person object)**
+    person name: jklaksd **(some random value)**
 
-It is advisable to create a singleton class to construct JPAContext
+**It is advisable to create a singleton class to construct JPAContext**
