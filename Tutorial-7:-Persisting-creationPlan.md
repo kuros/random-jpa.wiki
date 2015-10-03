@@ -8,7 +8,7 @@ Similar to creationPlan we can print resultMap
     resultMap.print(new Printer() {
         @Override
         public void print(String s) {
-            System.out.println("*******" + s);
+            System.out.println(s);
         }
     });
     
