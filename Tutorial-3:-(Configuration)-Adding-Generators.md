@@ -13,12 +13,12 @@ There are two types of generator supported
 2. Attribute Generator
 
 ## Random Class Generator
-Add random class generator which controls how random object is generated for a given class type.
+Add random class generator which controls, how random object is generated for a given class type.
 
 RandomClassGenerator has two methods
 
 1. **getTypes()** - List of all the classes for which this generator will be applied.
-2. **doGenerate(Class<?> type)** - provides method to generate random object, you provided with a handle of the class for which generation is taking place.
+2. **doGenerate(Class<?> type)** - provides method to generate random object, you are provided with a handle of the class for which generation is taking place.
 
 Let us say that you want your restrict numerical values to range from 0-10000 system wide,
 i.e, all random values for type Integer/Long/int/long should be between 0-10000 
@@ -71,7 +71,7 @@ Let us say you want to every Person's name & Account's name to start with "Test-
     });
     
 ## Order in which generator is applied
-The order in which generation takes place, if the condition is met, next step is not evaluated.
+Below is the following order in which generation takes place. If the condition is met, next step is not evaluated.
 
 1. Apply specific value (if provided in Plan).
 2. Set null values for attribute (if provided in plan).
