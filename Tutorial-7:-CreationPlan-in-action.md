@@ -19,11 +19,8 @@ In the previous section we have created two different Employees referring to sin
 
 We can set custom values to the objects getting created, here we are setting different names to Employees
     
-    Employee emp1 = creationPlan.get(Employee.class);
-    emp1.setName("Rohit");
-    
-    Employee emp2 = creationPlan.get(Employee.class, 1);
-    emp2.setName("Jon");
+    creationPlan.set(Employee_.name, "Rohit");
+    creationPlan.set(1, Employee_.name, "Jon");
     
 ## Deleting in-memory nodes
 We have a scenario where we have two Managers, one with 2 Employee and other having just 1 Employee under him.
