@@ -142,6 +142,7 @@ I would like to have a pizza with two cheese & 2 olives
             └── (h=0) com.github.kuros.sample.entity.Cheese|3
     */
 Something went wrong... (expecting 2 cheese but got 4 cheese??)
+
 Here is how Random-JPA works:
 It generates graph of entities based on dependencies
 
