@@ -126,6 +126,7 @@ The numeric values represents the index number, using which entities can be acce
 
 ## Using createAfter & createBefore to generate correct order
 I would like to have a pizza with two cheese & 2 olives
+
     jpaContext.create(Entity.of(Pizza.class),
                 Entity.of(Cheese.class , 2),
                 Entity.of(Olives.class, 2));
@@ -143,17 +144,21 @@ I would like to have a pizza with two cheese & 2 olives
 Something went wrong... (expecting 2 cheese but got 4 cheese??)
 Here is how Random-JPA works:
 It generates graph of entities based on dependencies
+
          Pizza
         /     \
     Olives   Cheese
 
 Then merges the graph to generate order, since Olives & Cheese both are at same height, it could generate:
+
     Pizza          Pizza
       |              |
     Olives   OR    Cheese
       |              |
     Cheese         Olives
+
 Now when you said a pizza with 2 olives & 2 cheese, it would generate, something like this:
+
                    Pizza                                           Pizza
                  /       \                                       /       \
                 /         \                                     /         \
@@ -164,6 +169,7 @@ Now when you said a pizza with 2 olives & 2 cheese, it would generate, something
        Cheese  Cheese   Cheese Cheese                   Olives  Olives  Olives   Olives
 
 So When you want a pizza with 2 olives & 2 cheese, you can simply say:
+
     jpaContext.create(Entity.of(Pizza.class),
                 Entity.of(Cheese.class , 2),
                 Entity.of(Olives.class, 1))
@@ -186,6 +192,7 @@ So When you want a pizza with 2 olives & 2 cheese, you can simply say:
             └── (h=0) com.github.kuros.sample.entity.Olives|1
     */
 To Fix this we should use createAfter/createBefore to make sure Cheese is always created before Olives, this would force a Cheese to be virtual parent of olives, now this would ensure you have correct order & tree.
+
     jpaContext.create(Entity.of(Pizza.class),
             Entity.of(Olives.class, 1),
             Entity.of(Cheese.class , 2).createBefore(Olives.class)
