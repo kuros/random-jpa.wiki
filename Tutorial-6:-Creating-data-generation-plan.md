@@ -88,8 +88,7 @@ Now we want Account to be created before creating Person, so to achieve it, we w
     final CreationPlan creationPlan = jpaContext.create(Plan.create()
                         .add(Entity.of(Employee.class))
                         .add(Entity.of(Account.class))
-                        .withPreconditons(Before.of(Person.class)
-                                                 .create(Account.class)));
+                        .add(Entity.of(Person.class).createBefore(Account.class)));
         
     /* creationPlan would print
             *******
@@ -124,3 +123,80 @@ Let us say that we want to create two different Employees referring to single Pe
     */
 
 The numeric values represents the index number, using which entities can be accessed. We will see this details in the next section.
+
+## Using createAfter & createBefore to generate correct order
+I would like to have a pizza with two cheese & 2 olives
+    jpaContext.create(Entity.of(Pizza.class),
+                Entity.of(Cheese.class , 2),
+                Entity.of(Olives.class, 2));
+
+    /*
+    └── *ROOT*
+    └── (h=1) com.github.kuros.sample.entity.Pizza|0
+        ├── (h=0) com.github.kuros.sample.entity.Olives|0
+        │   ├── (h=0) com.github.kuros.sample.entity.Cheese|0
+        │   └── (h=0) com.github.kuros.sample.entity.Cheese|1
+        └── (h=0) com.github.kuros.sample.entity.Olives|1
+            ├── (h=0) com.github.kuros.sample.entity.Cheese|2
+            └── (h=0) com.github.kuros.sample.entity.Cheese|3
+    */
+Something went wrong... (expecting 2 cheese but got 4 cheese??)
+Here is how Random-JPA works:
+It generates graph of entities based on dependencies
+         Pizza
+        /     \
+    Olives   Cheese
+
+Then merges the graph to generate order, since Olives & Cheese both are at same height, it could generate:
+    Pizza          Pizza
+      |              |
+    Olives   OR    Cheese
+      |              |
+    Cheese         Olives
+Now when you said a pizza with 2 olives & 2 cheese, it would generate, something like this:
+                   Pizza                                           Pizza
+                 /       \                                       /       \
+                /         \                                     /         \
+               /           \                                   /           \
+            Olives        Olives                           Cheese          Cheese
+            /  \          /   \                             /  \           /   \
+           /    \        /     \                           /    \         /     \
+       Cheese  Cheese   Cheese Cheese                   Olives  Olives  Olives   Olives
+
+So When you want a pizza with 2 olives & 2 cheese, you can simply say:
+    jpaContext.create(Entity.of(Pizza.class),
+                Entity.of(Cheese.class , 2),
+                Entity.of(Olives.class, 1))
+    /*
+    But it can generate
+    
+    └── *ROOT*
+    └── (h=1) com.github.kuros.sample.entity.Pizza|0
+        └── (h=0) com.github.kuros.sample.entity.Olives|0
+            ├── (h=0) com.github.kuros.sample.entity.Cheese|0
+            └── (h=0) com.github.kuros.sample.entity.Cheese|1
+    
+    OR
+    
+    └── *ROOT*
+    └── (h=1) com.github.kuros.sample.entity.Pizza|0
+        ├── (h=0) com.github.kuros.sample.entity.Cheese|0
+        │   └── (h=0) com.github.kuros.sample.entity.Olives|0
+        └── (h=0) com.github.kuros.sample.entity.Cheese|1
+            └── (h=0) com.github.kuros.sample.entity.Olives|1
+    */
+To Fix this we should use createAfter/createBefore to make sure Cheese is always created before Olives, this would force a Cheese to be virtual parent of olives, now this would ensure you have correct order & tree.
+    jpaContext.create(Entity.of(Pizza.class),
+            Entity.of(Olives.class, 1),
+            Entity.of(Cheese.class , 2).createBefore(Olives.class)
+    )
+    
+    /*
+    └── *ROOT*
+    └── (h=2) com.github.kuros.random.jpa.testUtil.entity.Pizza|0
+        ├── (h=1) com.github.kuros.random.jpa.testUtil.entity.Cheese|0
+        │   └── (h=0) com.github.kuros.random.jpa.testUtil.entity.Olives|0
+        └── (h=1) com.github.kuros.random.jpa.testUtil.entity.Cheese|1
+            └── (h=0) com.github.kuros.random.jpa.testUtil.entity.Olives|1
+     */
+ 
