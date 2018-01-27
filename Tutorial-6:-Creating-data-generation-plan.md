@@ -163,7 +163,7 @@ Now when you said a pizza with 2 olives & 2 cheese, it would generate, something
                    Pizza                                           Pizza
                  /       \                                       /       \
                 /         \                                     /         \
-               /           \                                   /           \
+               /           \                OR                 /           \
             Olives        Olives                           Cheese          Cheese
             /  \          /   \                             /  \           /   \
            /    \        /     \                           /    \         /     \
